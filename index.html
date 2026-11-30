@@ -1,1206 +1,163 @@
 <!DOCTYPE html>
-<html lang="en" class="is-loading">
+<html lang="en">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RD Studio | Marine &amp; Land-Based Design</title>
-    <meta name="description" content="Design beyond what you see. RD Studio is a team of designers and architects working on architecture and interiors for the marine industry, private residences and beyond.">
+    <!-- Strona tymczasowa: pełna strona jest w historii gita (commit "Use placeholder content for now (#13)").
+         noindex, żeby wyszukiwarki nie pokazywały starych wersji. -->
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#738694">
+    <title>RD Studio | Coming Soon</title>
     <link rel="icon" href="./favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="./index_files/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="./index_files/icon-192.png">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap">
-    <link rel="preload" as="image" href="./index_files/background.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@400;500&display=swap">
     <style>
-
         :root {
-            /* Paleta kolorów */
-            --color-sea-mist: #8DA0A9;       /* Mgła Morska */
-            --color-sea-mist-loader: #738694;       /* Tło ekranu ładowania */
-            --color-pearl-white: #F4F2ED;   /* Perłowa Biel */
-            --color-coastal-sand: #DCCBB5;  /* Piasek Wybrzeża */
-            --color-taupe: #B8B1A5;         /* Szlachetna Taupe */
-            --color-champagne-gold: #B89647;/* Wzmocnione Szampańskie Złoto */
-            --color-gold-bright: #E0C788;   /* Jasne złoto dla kontrastu w loaderze */
-
-            /* Jeden ciemnobrązowy kolor dla całego ciemnego tekstu */
+            --color-pearl-white: #F4F2ED;
+            --color-champagne-gold: #B89647;
             --color-brown-dark: #5A4D3B;
-            --color-walnut-deep: var(--color-brown-dark);
-            --color-walnut-soft: var(--color-brown-dark);
-
-            /* Metaliczne, szczotkowane złoto (odcień bazowy #9C855F) */
-            --metal-base: #9C855F;
-            --metal-bg:
-                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E"),
-                linear-gradient(105deg,
-                    #856F4D 0%,
-                    #A38D68 25%,
-                    #BBA682 45%,
-                    #967F5A 65%,
-                    #BFAB88 85%,
-                    #7D6846 100%
-                );
-            --metal-shadow: 0 8px 25px rgba(156, 133, 95, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.6);
-
-            /* Jasne, mleczne szkło (Light Glassmorphism) */
             --glass-bg: rgba(244, 242, 237, 0.1);
             --glass-border: rgba(184, 150, 71, 0.3);
             --glass-blur: blur(25px);
             --glass-shadow: 0 15px 35px 0 rgba(141, 160, 169, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 0.8);
-
-            --text-main: var(--color-brown-dark);
-            --text-light: var(--color-brown-dark);
-            --accent: var(--color-champagne-gold);
-
-            --grid-gap: 30px;
             --panel-radius: 24px;
         }
 
-        html {
-            background-color: var(--color-pearl-white);
-            scroll-behavior: smooth;
-        }
+        * { box-sizing: border-box; }
+
+        html { background-color: var(--color-pearl-white); }
 
         body {
             margin: 0;
-            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 16px;
             font-family: 'Montserrat', sans-serif;
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
+            color: var(--color-brown-dark);
+            text-align: center;
         }
 
-        /* --- STATYCZNE TŁO IDEALNIE SKALUJĄCE SIĘ Z WYSOKOŚCIĄ EKRANU --- */
         .fixed-bg {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            height: 100lvh; /* stała wysokość: pasek adresu na telefonie nie przeskalowuje tła przy scrollu */
+            inset: 0;
             z-index: -2;
             overflow: hidden;
             pointer-events: none;
         }
-
         .fixed-bg img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
         }
-
         .fixed-bg-overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: linear-gradient(to right, rgba(244, 242, 237, 0.85), rgba(244, 242, 237, 0.2));
-            pointer-events: none;
         }
 
-        /* --- EKRAN ŁADOWANIA --- */
-        #loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: var(--color-sea-mist-loader);
-            z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.8s cubic-bezier(0.65, 0, 0.35, 1), visibility 0.8s cubic-bezier(0.65, 0, 0.35, 1);
-        }
-
-        #loader.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        /* Podczas ładowania strona pod loaderem nie przewija się */
-        html.is-loading, html.is-loading body { overflow: hidden; }
-
-        .loader-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .loader-logo-wrapper {
-            height: 220px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transform: translateY(15px);
-            animation: loaderFadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards;
-        }
-
-        /* Metaliczne logo: kształt SVG jako maska, pod nią gradient z przycisków */
-        .loader-logo-metal {
-            display: inline-block;
-            background-color: var(--metal-base);
-            background-image: var(--metal-bg);
-            background-blend-mode: overlay, normal;
-            background-size: 200px 200px, 250% 100%;
-            -webkit-mask: url("./index_files/logo-clean.svg") center / contain no-repeat;
-            mask: url("./index_files/logo-clean.svg") center / contain no-repeat;
-            animation: metalShine 3.5s ease-in-out infinite alternate;
-        }
-
-        /* Obraz tylko nadaje wymiary masce – sam jest niewidoczny */
-        .loader-logo-img {
-            display: block;
-            height: 220px;
-            width: auto;
-            object-fit: contain;
-            opacity: 0;
-        }
-
-        @keyframes metalShine {
-            from { background-position: 0 0, 0% 50%; }
-            to   { background-position: 0 0, 100% 50%; }
-        }
-
-        .loader-motto {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 300;
-            font-size: 11px;
-            font-style: normal;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            color: var(--color-pearl-white);
-            margin-top: 15px;
-            margin-right: -5px;
-            opacity: 0;
-            transform: translateY(15px);
-            animation: loaderFadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s forwards;
-        }
-        @media (max-width: 480px) {
-            /* dłuższe motto mieści się w jednej linii na telefonie */
-            .loader-motto { letter-spacing: 3px; margin-right: -3px; padding: 0 16px; text-align: center; text-wrap: balance; }
-        }
-
-        @keyframes loaderFadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* --- TOP LOGO SECTION (USTAWIONO 150PX WEB/MOBILE) --- */
-        .top-logo-container {
-            padding: 50px 0 20px 0;
-            text-align: center;
-            display: flex;
-            justify-content: center;
+        .panel {
             width: 100%;
-        }
-
-        .top-logo-container a {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0px;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        .top-logo-container a:hover {
-            opacity: 0.8;
-            transform: translateY(-2px);
-        }
-
-        .top-logo-wrapper {
-            height: 150px; /* Dokładnie 150px */
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Logo jako maska SVG zabarwiona kolorem tła (działa też w Safari na iOS,
-           które nie rysuje drop-shadow elementu przesuniętego poza overflow:hidden) */
-        .top-logo-img {
-            display: block;
-            height: 150px; /* Dokładnie 150px */
-            width: calc(150px * 2606 / 2314); /* proporcje viewBox logo-clean.svg */
-            background-color: var(--color-walnut-soft);
-            -webkit-mask: url("./index_files/logo-clean.svg") center / contain no-repeat;
-            mask: url("./index_files/logo-clean.svg") center / contain no-repeat;
-        }
-
-        h1, h2, .editorial-header {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            color: var(--color-brown-dark);
-        }
-        h3, h4 {
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-size: 0.9rem;
-            font-family: 'Montserrat', sans-serif;
-            color: var(--color-walnut-deep);
-        }
-        a { text-decoration: none; color: inherit; }
-
-        /* --- VERTICAL DOT NAVIGATION (DESKTOP) --- */
-        .main-nav {
-            position: fixed;
-            top: 50%;
-            right: 40px;
-            transform: translateY(-50%);
-            z-index: 1000;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 20px;
-            box-sizing: border-box;
-        }
-
-        .nav-brand { display: none; }
-        .nav-controls { display: none; }
-
-        .nav-links {
-            display: flex;
-            flex-direction: column;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            align-items: flex-end;
-            gap: 18px;
-        }
-
-        .nav-links li {
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-
-        .nav-links li a {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 15px;
-            color: var(--color-walnut-deep);
-            font-size: 11px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-
-        /* Opis kropki: przezroczyste szkło w kształcie pigułki */
-        .nav-links li a span.nav-title {
-            opacity: 0;
-            transform: translateX(10px);
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            pointer-events: none;
-            background: var(--glass-bg);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            padding: 6px 16px;
-            border-radius: 50px;
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            white-space: nowrap;
-            color: var(--color-brown-dark);
-        }
-
-        .nav-links li a::after {
-            content: '';
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--color-sea-mist);
-            border: 2px solid #ffffff;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        /* Najechanie na którąkolwiek kropkę pokazuje wszystkie etykiety (kaskadowo od góry) */
-        .nav-links:hover a span.nav-title {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .nav-links:hover li:nth-child(2) a span.nav-title { transition-delay: 0.03s; }
-        .nav-links:hover li:nth-child(3) a span.nav-title { transition-delay: 0.06s; }
-        .nav-links:hover li:nth-child(4) a span.nav-title { transition-delay: 0.09s; }
-        .nav-links:hover li:nth-child(5) a span.nav-title { transition-delay: 0.12s; }
-        .nav-links:hover li:nth-child(6) a span.nav-title { transition-delay: 0.15s; }
-        .nav-links:hover li:nth-child(7) a span.nav-title { transition-delay: 0.18s; }
-        /* Podświetlenie kropki pod kursorem */
-        .nav-links li:hover a::after {
-            background-color: var(--color-champagne-gold);
-            border-color: #ffffff;
-            transform: scale(1.4);
-            /* Miękka biała poświata, wygasająca stopniowo (bez ostrej krawędzi) */
-            box-shadow:
-                0 0 4px 1px rgba(255, 255, 255, 0.95),
-                0 0 12px 4px rgba(255, 255, 255, 0.6),
-                0 0 24px 8px rgba(255, 255, 255, 0.3),
-                0 0 40px 14px rgba(255, 255, 255, 0.12);
-        }
-
-        .nav-links li a.active-nav::after {
-            background-color: var(--color-champagne-gold);
-            border-color: #ffffff;
-            transform: scale(1.6);
-            box-shadow: 0 0 10px rgba(184, 150, 71, 0.8), 0 2px 6px rgba(0,0,0,0.2);
-        }
-
-        .hamburger { display: none; }
-
-        .btn { display: inline-block; background-color: rgba(255, 255, 255, 0.6); border: 1px solid var(--color-champagne-gold); color: var(--color-walnut-deep); padding: 14px 30px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); border-radius: 50px; font-family: 'Montserrat', sans-serif;}
-        /* Metaliczny efekt po najechaniu */
-        .btn:hover {
-            background-color: var(--metal-base);
-            background-image: var(--metal-bg);
-            background-blend-mode: overlay, normal;
-            border-color: rgba(255, 255, 255, 0.5);
-            box-shadow: var(--metal-shadow);
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-            color: #ffffff;
-            transform: translateY(-1px);
-        }
-
-        .glass-panel {
+            max-width: 480px;
+            padding: 48px 32px 40px;
             background: var(--glass-bg);
             backdrop-filter: var(--glass-blur);
             -webkit-backdrop-filter: var(--glass-blur);
             border: 1px solid var(--glass-border);
             border-radius: var(--panel-radius);
             box-shadow: var(--glass-shadow);
-            padding: 50px;
-            box-sizing: border-box;
+            animation: panelIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        @keyframes panelIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .panel { animation: none; }
         }
 
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 100px 0 40px; box-sizing: border-box; }
+        .logo {
+            display: block;
+            margin: 0 auto;
+            height: 130px;
+            width: calc(130px * 2606 / 2314); /* proporcje viewBox logo-clean.svg */
+            background-color: var(--color-brown-dark);
+            -webkit-mask: url("./index_files/logo-clean.svg") center / contain no-repeat;
+            mask: url("./index_files/logo-clean.svg") center / contain no-repeat;
+        }
 
-        .hero { height: auto; min-height: 75vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; border-bottom: 1px solid var(--glass-border); padding: 20px 0 60px 0; box-sizing: border-box;}
-        .hero-title-box { grid-column: 1 / span 1; text-align: left; max-width: 650px; padding-right: 50px;}
-        .hero h1 { font-size: clamp(3rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 25px; letter-spacing: -1px; }
-        .hero p { font-size: 1.05rem; color: var(--text-light); margin-bottom: 35px; max-width: 85%; font-weight: 400; }
+        .motto {
+            margin: 18px 0 0;
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
 
-        .page-segment { padding: 80px 0; scroll-margin-top: 40px; }
+        .gold-line {
+            width: 48px;
+            height: 1px;
+            margin: 30px auto;
+            border: 0;
+            background: var(--color-champagne-gold);
+        }
 
-        /* Wyróżnione zdania (kursywa) */
-        .page-segment p strong { font-weight: 600; }
-        .page-segment .lead-line, .page-segment .accent-line {
+        h1 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-size: 2.6rem;
+            line-height: 1.15;
+        }
+
+        .note {
+            margin: 14px 0 0;
             font-family: 'Playfair Display', serif;
             font-style: italic;
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             line-height: 1.5;
-            color: var(--color-brown-dark);
-        }
-        .page-segment .lead-line { margin: -5px 0 20px; }
-        .page-segment .accent-line { margin: 6px 0 0; }
-        .hero .lead-line { font-size: 1.45rem; margin: 0 0 14px; }
-        /* Panel z samym tekstem (What is good design?, Design & AI) */
-        .text-panel { max-width: 860px; margin: 0 auto; }
-        .text-panel h2 { margin-top: 0; font-size: 3rem; }
-        .text-panel p { font-size: 1.05rem; line-height: 1.8; font-weight: 400; }
-        .philosophy + .text-panel { margin-top: var(--grid-gap); }
-        .services-note { max-width: 640px; margin: -40px auto 0; text-align: center; font-size: 1rem; line-height: 1.7; }
-        .philosophy { text-align: left; display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--grid-gap); align-items: center;}
-        .philosophy-text h2 { font-size: 3rem; margin-top: 0; }
-        .philosophy-text p { font-size: 1.05rem; color: var(--text-light); line-height: 1.8; font-weight: 400; }
-        .philosophy-image img { width: 100%; height: 500px; object-fit: cover; border-radius: var(--panel-radius); border: 1px solid var(--glass-border); }
-
-        .services-header { text-align: center; margin-bottom: 60px; }
-        .services-header h2 { font-size: 3rem; margin-bottom: 15px; }
-        .services-header p { color: var(--text-light); max-width: 600px; margin: 0 auto; font-size: 1.05rem; font-weight: 400; }
-
-        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); margin-bottom: 80px; }
-        .service-card { border-radius: var(--panel-radius); border: 1px solid var(--glass-border); overflow: hidden; display: flex; flex-direction: column; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); box-shadow: var(--glass-shadow); transition: transform 0.3s ease, border-color 0.3s ease; }
-        .service-card:hover { transform: translateY(-5px); border-color: var(--color-champagne-gold); }
-        .service-card img { width: 100%; height: 260px; object-fit: cover; border-bottom: 1px solid var(--glass-border); }
-        .service-card-text { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
-        .service-card-text h3 { margin-top: 0; margin-bottom: 15px; font-family: 'Playfair Display', serif; font-size: 1.6rem; text-transform: none; letter-spacing: 0; color: var(--color-walnut-deep); }
-        .service-card-text p { margin: 0; font-size: 0.95rem; color: var(--text-light); line-height: 1.6; font-weight: 400; }
-
-        /* Timeline styling */
-        .timeline-section { text-align: center; }
-        .timeline-header { text-align: center; margin-bottom: 60px; }
-        .timeline-header h2 { font-size: 3rem; margin-bottom: 15px; }
-        .timeline-header p { color: var(--text-light); max-width: 600px; margin: 0 auto; font-size: 1.05rem; font-weight: 400; }
-
-        .timeline-wrapper {
-            position: relative;
-            max-height: 850px;
-            overflow: hidden;
-            transition: max-height 1s cubic-bezier(0.4, 0, 0.2, 1);
-            margin-bottom: 40px;
-            /* Bez mask-image na wrapperze: maska na przodku odcina kartom dostęp do tła
-               i wyłącza ich rozmycie. Wygaszanie dołu robi skrypt (updateTimelineFade)
-               maskami na samych kartach + zmiennymi --fade-a/--fade-b dla linii i kropek. */
         }
 
-        .timeline-wrapper.expanded {
-            max-height: 6000px;
+        .contact {
+            display: inline-block;
+            margin-top: 28px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 3px;
+            transition: border-color 0.3s ease;
         }
+        .contact:hover { border-color: var(--color-champagne-gold); }
 
-        .timeline-overlay { display: none; }
-
-        .timeline { position: relative; max-width: 1000px; margin: 0 auto; padding-bottom: 40px;}
-        .timeline::after { content: ''; position: absolute; width: 1px; background: linear-gradient(to bottom, var(--glass-border) var(--fade-a, 100%), transparent var(--fade-b, 100%)); top: 0; bottom: 0; left: 50%; margin-left: -0.5px; z-index: 0; }
-
-        .timeline-item { padding: 10px 40px; position: relative; background-color: transparent; width: 50%; box-sizing: border-box; margin-bottom: 20px; z-index: 1;}
-        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
-        .timeline-item:nth-child(even) { left: 50%; text-align: left; }
-
-        @media (min-width: 769px) {
-            .timeline-item:not(:first-child) {
-                margin-top: 0px;
-            }
-        }
-
-        .timeline-item::after { content: ''; position: absolute; width: 14px; height: 14px; background-color: var(--color-champagne-gold); border-radius: 50%; top: 30px; z-index: 1; box-shadow: 0 0 10px rgba(184, 150, 71, 0.5); opacity: var(--dot-opacity, 1); }
-        .timeline-item:nth-child(odd)::after { right: -7px; }
-        .timeline-item:nth-child(even)::after { left: -7px; }
-
-        .timeline-card { background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border: 1px solid var(--glass-border); border-radius: var(--panel-radius); box-shadow: var(--glass-shadow); padding: 30px; text-align: left; transition: transform 0.3s ease;}
-        .timeline-card:hover { transform: translateY(-5px); border-color: var(--color-champagne-gold); }
-        .timeline-year { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--color-brown-dark); margin-bottom: 10px; }
-        .timeline-card h3 { font-size: 1.15rem; margin: 0 0 10px 0; color: var(--color-walnut-deep); font-family: 'Montserrat', sans-serif; font-weight: 600; }
-        .timeline-card p { margin: 0; color: var(--text-light); font-size: 0.95rem; line-height: 1.6; font-weight: 400; }
-
-        /* STRICT INTERACTIVE CAROUSEL */
-        .carousel-container { position: relative; margin-top: 20px; border-radius: 12px; overflow: hidden; transform: translateZ(0); }
-        .timeline-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; scroll-behavior: smooth; gap: 10px;}
-        .timeline-carousel::-webkit-scrollbar { display: none; }
-
-        .timeline-carousel img {
-            flex: 0 0 100%;
-            height: 220px;
-            object-fit: cover;
-            scroll-snap-align: center;
-            scroll-snap-stop: always;
-            cursor: zoom-in;
-            transition: transform 0.4s ease;
-        }
-        .timeline-carousel img:hover { transform: scale(1.02); }
-
-        .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(244, 242, 237, 0.85); border: 1px solid var(--glass-border); color: var(--color-walnut-deep); width: 35px; height: 35px; border-radius: 50%; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); transition: 0.3s; font-size: 14px;}
-        .carousel-btn:hover { background: var(--color-champagne-gold); color: #fff; }
-        .carousel-btn.prev { left: 10px; }
-        .carousel-btn.next { right: 10px; }
-
-        /* CAROUSEL DOTS */
-        .carousel-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
-        .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(90, 77, 59, 0.25); cursor: pointer; transition: 0.3s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        .dot.active { background: var(--color-champagne-gold); transform: scale(1.3); }
-
-        /* About Us Section */
-        .about-combination { display: grid; grid-template-columns: 1fr 1fr; gap: var(--grid-gap); align-items: stretch; margin-top: 40px;}
-        .about-images { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-
-        .about-images img { width: 100%; height: 100%; min-height: 400px; object-fit: cover; border-radius: var(--panel-radius); border: 1px solid var(--glass-border); }
-
-        .about-text { justify-content: center; display: flex; flex-direction: column; align-items: flex-start; }
-        .about-text h2 { font-size: 3rem; margin-top: 0; }
-        .about-text p { font-weight: 400; color: var(--text-light); }
-        .about-text .btn { margin-top: 15px; }
-
-        .designer-signature { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--color-champagne-gold); margin-top: 30px; opacity: 0.95; }
-
-        .final-call { max-width: 900px; margin: 0 auto 60px; text-align: center; }
-        .final-call h2 { font-size: 4rem; letter-spacing: -1px; margin-bottom: 10px; }
-        .final-call p { color: var(--text-light); margin-bottom: 20px; font-size: 1.15rem; font-weight: 400; }
-        .final-call p.accent-line { margin: 0 0 50px; }
-        .final-call p.site-credit { margin: 40px 0 0; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
-
-        /* Formularz dopasowany do jasnej kolorystyki */
-        .contact-form { display: flex; flex-direction: column; gap: 20px; text-align: left; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-
-        .contact-form input, .contact-form select, .contact-form textarea {
-            width: 100%;
-            padding: 18px;
-            border: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.65);
-            border-radius: 16px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 14px;
-            color: var(--color-walnut-deep);
-            box-sizing: border-box;
-            transition: 0.3s;
-        }
-        .contact-form input::placeholder, .contact-form textarea::placeholder {
-            color: var(--color-sea-mist);
-        }
-        .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
-            outline: none;
-            border-color: var(--color-champagne-gold);
-            background: rgba(255, 255, 255, 0.9);
-        }
-        .contact-form select { background-color: rgba(244, 242, 237, 0.95); color: var(--color-walnut-deep); }
-        .contact-form select option { background: #F4F2ED; color: var(--color-walnut-deep); }
-        .contact-form textarea { min-height: 150px; resize: none; border-radius: 16px; }
-
-        /* --- SATYNOWE SZCZOTKOWANE ZŁOTO NA PRZYCISKU --- */
-        .contact-form .btn {
-            width: 100%;
-            margin-top: 10px;
-            padding: 20px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            cursor: pointer;
-
-            background-color: var(--metal-base);
-            background-image: var(--metal-bg);
-            background-blend-mode: overlay, normal;
-            box-shadow: var(--metal-shadow);
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        /* Po najechaniu: metal zostaje, dochodzi miękka biała poświata */
-        .contact-form .btn:hover {
-            background-color: var(--metal-base);
-            background-image: var(--metal-bg);
-            background-blend-mode: overlay, normal;
-            border-color: rgba(255, 255, 255, 0.8);
-            box-shadow:
-                0 0 8px 2px rgba(255, 255, 255, 0.7),
-                0 0 22px 8px rgba(255, 255, 255, 0.35),
-                0 0 45px 16px rgba(255, 255, 255, 0.15),
-                0 8px 25px rgba(156, 133, 95, 0.3),
-                inset 0 1px 3px rgba(255, 255, 255, 0.9);
-            filter: brightness(1.07);
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 1200px) {
-            .hero { grid-template-columns: 1fr; padding-top: 20px;}
-            .top-logo-container { padding-top: 40px; }
-            .hero-title-box { padding-right: 0; max-width: 100%;}
-            .philosophy, .services-grid, .about-combination, .form-row { grid-template-columns: 1fr !important; }
-            .philosophy-image img { height: 400px; }
-            .about-images img { min-height: 300px; }
-            .final-call h2 { font-size: 3rem; }
-            .hero h1 { font-size: 3.5rem; }
-        }
-
-        /* --- DEDYKOWANE POPRAWKI MOBILNE --- */
-        @media (max-width: 768px) {
-            .container { padding: 0 20px; }
-            .page-segment { padding: 45px 0; }
-
-            .timeline {
-                padding-left: 20px;
-                padding-right: 0;
-            }
-            .timeline::after {
-                left: 20px;
-                margin-left: 0;
-            }
-            .timeline-item {
-                width: 100% !important;
-                left: 0 !important;
-                padding-left: 30px !important;
-                padding-right: 0 !important;
-                text-align: left !important;
-                margin-bottom: 25px;
-            }
-            .timeline-item::after {
-                left: -7px !important;
-                right: auto !important;
-                top: 26px;
-            }
-            .timeline-card {
-                padding: 22px 18px;
-            }
-            .timeline-card h3 {
-                font-size: 1.05rem;
-                line-height: 1.35;
-            }
-            .timeline-year {
-                font-size: 1.5rem;
-            }
-        }
-
-        @media (max-width: 1024px) {
-            /* --- MOBILNE LOGO USTAWIONE NA 150PX --- */
-            .top-logo-container { padding-top: 30px; }
-            .top-logo-wrapper { height: 150px; }
-            .top-logo-img {
-                height: 150px;
-                width: calc(150px * 2606 / 2314);
-            }
-
-            .loader-logo-wrapper { height: 220px; }
-            .loader-logo-img { height: 220px; }
-
-            .main-nav {
-                top: 20px;
-                right: 20px;
-                transform: none;
-                z-index: 2500;
-            }
-
-            .nav-controls {
-                background: rgba(244, 242, 237, 0.85);
-                backdrop-filter: blur(16px);
-                -webkit-backdrop-filter: blur(16px);
-                border: 1px solid var(--glass-border);
-                box-shadow: 0 6px 20px rgba(141, 160, 169, 0.2);
-                width: 48px;
-                height: 48px;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-            }
-
-            .hamburger {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 5px;
-                width: 20px;
-                height: 20px;
-            }
-            .hamburger span {
-                display: block;
-                width: 18px;
-                height: 2px;
-                background-color: var(--color-walnut-deep);
-                border-radius: 2px;
-                transition: 0.3s ease;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100vw;
-                height: 100vh;
-                background: rgba(244, 242, 237, 0.94);
-                backdrop-filter: blur(25px);
-                -webkit-backdrop-filter: blur(25px);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                padding: 0;
-                max-height: 0;
-                opacity: 0;
-                visibility: hidden;
-                overflow: hidden;
-                transition: opacity 0.4s ease, visibility 0.4s ease, max-height 0s linear 0.4s;
-                gap: 32px;
-                z-index: 2400;
-            }
-            .nav-links.active {
-                max-height: 100vh;
-                opacity: 1;
-                visibility: visible;
-                transition: opacity 0.4s ease, visibility 0.4s ease, max-height 0s linear 0s;
-            }
-            .nav-links li {
-                width: 100%;
-                text-align: center;
-                justify-content: center;
-            }
-            .nav-links li a {
-                display: inline-block;
-                text-align: center;
-                width: auto;
-                font-family: 'Playfair Display', serif;
-                font-size: 1.8rem;
-                letter-spacing: 2px;
-                text-transform: none;
-                color: var(--color-walnut-deep);
-                font-weight: 400;
-                transition: color 0.3s ease, transform 0.3s ease;
-            }
-            .nav-links li a span.nav-title {
-                opacity: 1 !important;
-                transform: none !important;
-                background: transparent;
-                backdrop-filter: none;
-                -webkit-backdrop-filter: none;
-                padding: 0;
-                border: none;
-                box-shadow: none;
-                color: inherit;
-            }
-            .nav-links li a::after { display: none !important; }
-            .nav-links li a:hover, .nav-links li a.active-nav {
-                color: var(--color-champagne-gold);
-                transform: translateY(-2px);
-            }
-
-            .glass-panel { padding: 30px 20px; border-radius: 18px; }
-            .hero h1 { font-size: 2.2rem; }
-            .philosophy-text h2, .services-header h2, .about-text h2, .timeline-header h2, .text-panel h2 { font-size: 2.2rem; }
-            .page-segment .lead-line, .page-segment .accent-line { font-size: 1.15rem; }
-            .final-call h2 { font-size: 2.5rem; }
+        @media (max-width: 480px) {
+            .panel { padding: 40px 22px 34px; }
+            .logo { height: 110px; width: calc(110px * 2606 / 2314); }
+            .motto { letter-spacing: 2.5px; }
+            h1 { font-size: 2.1rem; }
         }
     </style>
 </head>
 <body>
-
-    <!-- KONTENER TŁA DLA IDEALNEGO SKALOWANIA PIONOWEGO -->
-    <div class="fixed-bg">
+    <div class="fixed-bg" aria-hidden="true">
         <img src="./index_files/background.jpg" alt="" fetchpriority="high">
         <div class="fixed-bg-overlay"></div>
     </div>
 
-    <!-- EKRAN ŁADOWANIA (Niezawodny SVG + Filtr Złota) -->
-    <div id="loader">
-        <div class="loader-content">
-            <div class="loader-logo-wrapper">
-                <div class="loader-logo-metal">
-                    <img src="./index_files/logo-clean.svg" alt="RD Studio Logo" class="loader-logo-img">
-                </div>
-            </div>
-            <div class="loader-motto">Marine &amp; Land-Based Design</div>
-        </div>
-    </div>
-
-    <!-- RESPONSIVE DOT NAVIGATION & MOBILNE MENU -->
-    <nav class="main-nav">
-        <div class="nav-brand">RD Studio</div>
-        <div class="nav-controls" onclick="toggleMenu()">
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-        <ul class="nav-links" id="nav-links">
-            <li><a href="#home" class="active-nav"><span class="nav-title">Home</span></a></li>
-            <li><a href="#philosophy"><span class="nav-title">Philosophy</span></a></li>
-            <li><a href="#about"><span class="nav-title">Our Story</span></a></li>
-            <li><a href="#services"><span class="nav-title">Services</span></a></li>
-            <li><a href="#journey"><span class="nav-title">Projects</span></a></li>
-            <li><a href="#ai"><span class="nav-title">Design &amp; AI</span></a></li>
-            <li><a href="#contact"><span class="nav-title">Contact</span></a></li>
-        </ul>
-    </nav>
-
-    <div class="container">
-        <!-- TOP LOGO SECTION (150PX WEB/MOBILE) -->
-        <div class="top-logo-container" id="home_logo">
-            <a href="#home">
-                <div class="top-logo-wrapper">
-                    <span class="top-logo-img" role="img" aria-label="RD Studio Logo"></span>
-                </div>
-            </a>
-        </div>
-
-        <header id="home" class="hero page-segment">
-            <div class="hero-title-box">
-                <h1>Design beyond&hellip;</h1>
-                <p>At RD Studio, we believe that every remarkable space begins with a story. And that story begins with you.</p>
-                <a href="#contact" class="btn">Tell Us Your Story</a>
-            </div>
-        </header>
-
-        <section id="philosophy" class="page-segment">
-            <div class="glass-panel philosophy">
-                <div class="philosophy-text">
-                    <h2>Design Is Personal</h2>
-                    <p class="lead-line">At the heart of every project is you.</p>
-                    <p>Your space should reflect the <strong>way you live, your personality, your needs and your individuality.</strong> No two people are the same, and we believe interiors should celebrate exactly that.</p>
-                    <p>Our role is to understand what makes you unique and translate it into a space that feels naturally yours.</p>
-                    <p>Let us take you on a journey through functionality, comfort and thoughtful design — <strong>where every decision has a purpose and every detail has a place.</strong></p>
-                </div>
-                <div class="philosophy-image">
-                    <img src="./index_files/photo-1618221195710-dd6b41faaea6" alt="" loading="lazy" decoding="async">
-                </div>
-            </div>
-
-            <div class="glass-panel text-panel">
-                <h2>What Is Good Design?</h2>
-                <p>To us, good design is much more than the appearance of a room or the functionality of a space.</p>
-                <p>It is the feeling you experience when you enter. <strong>The way you move through it.</strong> The <strong>atmosphere</strong> that surrounds you and the <strong>memories</strong> you take with you when you leave.</p>
-                <p>It is the <strong>flow</strong> of a space, the <strong>touch</strong> of a <strong>material</strong>, the play of <strong>light</strong>, the <strong>scent</strong> and the <strong>sound</strong>. It lives in all those details — some visible, others almost impossible to describe.</p>
-                <p>Sometimes, you cannot quite remember what made a place so special. You simply know that it was remarkable.</p>
-                <p>We have become accustomed to judging interiors through photographs and perfectly framed images. But a truly successful space can never be fully captured on a screen.</p>
-                <p class="accent-line">Wait until you experience it.<br>Welcome to the world of design.</p>
-            </div>
-        </section>
-
-        <section id="about" class="about-combination page-segment">
-            <div class="about-images">
-                <img src="./index_files/photo-1600607687939-ce8a6c25118c" alt="" loading="lazy" decoding="async">
-                <img src="./index_files/photo-1505693416388-ac5ce068fe85" alt="" loading="lazy" decoding="async">
-            </div>
-            <div class="glass-panel about-text">
-                <h2>Our Story</h2>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
-                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus, nulla gravida orci a odio.</p>
-                <p>Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.</p>
-                <a href="#contact" class="btn">Get in Touch</a>
-
-                <div class="designer-signature">RD Studio</div>
-            </div>
-        </section>
-
-        <section id="services" class="page-segment">
-            <div class="services-header">
-                <h2>From the First Sketch to the Final Detail</h2>
-                <p>For us, a project is never simply about completing a room. It is about creating a complete experience, carefully considered down to the smallest detail.</p>
-            </div>
-
-            <div class="services-grid">
-                <div class="service-card">
-                    <img src="./index_files/photo-1600585154340-be6161a56a0c" alt="Full Package Design" loading="lazy" decoding="async">
-                    <div class="service-card-text">
-                        <h3>Full Package Design</h3>
-                        <p>From exterior concepts and architectural plans to interior layouts, technical details, bespoke furniture and finishing touches. We stay with you at every stage.</p>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <img src="./index_files/photo-1616486338812-3dadae4b4ace" alt="Conceptual Design" loading="lazy" decoding="async">
-                    <div class="service-card-text">
-                        <h3>Conceptual Design</h3>
-                        <p>Space planning, material palettes and the overall look and feel, giving your project a clear creative direction.</p>
-                    </div>
-                </div>
-
-                <div class="service-card">
-                    <img src="./index_files/photo-1604014237800-1c9102c219da" alt="Design Consultations" loading="lazy" decoding="async">
-                    <div class="service-card-text">
-                        <h3>Design Consultations</h3>
-                        <p>Focused sessions to set the direction for your project or to solve a specific layout or aesthetic problem.</p>
-                    </div>
-                </div>
-            </div>
-
-            <p class="services-note">We work with skilled makers and artists on bespoke carpets, artworks, lighting, furniture and decorative objects. These collaborations have taught us that the smallest details can make the biggest difference.</p>
-        </section>
-
-        <section id="journey" class="timeline-section page-segment">
-            <div class="timeline-header">
-                <h2>Selected Projects</h2>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-            </div>
-
-            <div class="timeline-wrapper" id="timeline-wrapper">
-                <div class="timeline">
-
-                    <!-- 1: projekt -->
-                    <div class="timeline-item">
-                        <div class="timeline-card">
-                            <div class="timeline-year">20XX – 20XX</div>
-                            <h3>Lorem Ipsum Dolor</h3>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam.</p>
-                        </div>
-                    </div>
-
-                    <!-- 2: projekt -->
-                    <div class="timeline-item">
-                        <div class="timeline-card">
-                            <div class="timeline-year">20XX – 20XX</div>
-                            <h3>Consectetur Adipiscing</h3>
-                            <p>Sed nisi nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum, praesent mauris fusce nec tellus sed augue semper porta. Mauris massa vestibulum lacinia arcu eget nulla.</p>
-
-                            <div class="carousel-container">
-                                <button class="carousel-btn prev" onclick="scrollCarousel(this, -1)">❮</button>
-                                <div class="timeline-carousel">
-                                    <img src="./index_files/photo-1616486338812-3dadae4b4ace" alt="Cruise ship interior" loading="lazy" decoding="async">
-                                    <img src="./index_files/photo-1600607687939-ce8a6c25118c" alt="Cruise ship interior" loading="lazy" decoding="async">
-                                </div>
-                                <button class="carousel-btn next" onclick="scrollCarousel(this, 1)">❯</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 3: projekt -->
-                    <div class="timeline-item">
-                        <div class="timeline-card">
-                            <div class="timeline-year">20XX – 20XX</div>
-                            <h3>Sed Do Eiusmod</h3>
-                            <p>Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur sodales ligula in libero.</p>
-                        </div>
-                    </div>
-
-                    <!-- 4: projekt -->
-                    <div class="timeline-item">
-                        <div class="timeline-card">
-                            <div class="timeline-year">20XX – 20XX</div>
-                            <h3>Tempor Incididunt</h3>
-                            <p>Sed dignissim lacinia nunc. Curabitur tortor pellentesque nibh, aenean quam in scelerisque sem at dolor. Maecenas mattis, sed convallis tristique sem.</p>
-
-                            <div class="carousel-container">
-                                <button class="carousel-btn prev" onclick="scrollCarousel(this, -1)">❮</button>
-                                <div class="timeline-carousel">
-                                    <img src="./index_files/photo-1604014237800-1c9102c219da" alt="Cruise ship interior" loading="lazy" decoding="async">
-                                    <img src="./index_files/photo-1567401893414-76b7b1e5a7a5" alt="Cruise ship interior" loading="lazy" decoding="async">
-                                </div>
-                                <button class="carousel-btn next" onclick="scrollCarousel(this, 1)">❯</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 5: projekt -->
-                    <div class="timeline-item">
-                        <div class="timeline-card">
-                            <div class="timeline-year">20XX – 20XX</div>
-                            <h3>Ut Labore et Dolore</h3>
-                            <p>Proin ut ligula vel nunc egestas porttitor. Morbi lectus risus, iaculis vel suscipit quis, luctus non massa.</p>
-                        </div>
-                    </div>
-
-                    <!-- 6: projekt -->
-                    <div class="timeline-item">
-                        <div class="timeline-card">
-                            <div class="timeline-year">20XX – 20XX</div>
-                            <h3>Magna Aliqua</h3>
-                            <p>Fusce ac turpis quis ligula lacinia aliquet. Mauris ipsum nulla, metus vitae consequat adipiscing, felis in blandit mi.</p>
-
-                            <div class="carousel-container">
-                                <button class="carousel-btn prev" onclick="scrollCarousel(this, -1)">❮</button>
-                                <div class="timeline-carousel">
-                                    <img src="./index_files/photo-1599619351208-3e6c839d6828" alt="Cruise ship interior" loading="lazy" decoding="async">
-                                    <img src="./index_files/photo-1569336415962-a4bd9f69cd83" alt="Cruise ship interior" loading="lazy" decoding="async">
-                                    <img src="./index_files/photo-1505693416388-ac5ce068fe85" alt="Cruise ship interior" loading="lazy" decoding="async">
-                                </div>
-                                <button class="carousel-btn next" onclick="scrollCarousel(this, 1)">❯</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 7: projekt -->
-                    <div class="timeline-item">
-                        <div class="timeline-card">
-                            <div class="timeline-year">20XX – 20XX</div>
-                            <h3>Quis Nostrud</h3>
-                            <p>Nulla facilisi. Integer lacinia sollicitudin massa, cras metus sed aliquet risus a tortor.</p>
-
-                            <div class="carousel-container">
-                                <button class="carousel-btn prev" onclick="scrollCarousel(this, -1)">❮</button>
-                                <div class="timeline-carousel">
-                                    <img src="./index_files/photo-1600596542815-ffad4c1539a9" alt="Cruise ship interior" loading="lazy" decoding="async">
-                                    <img src="./index_files/photo-1600585154340-be6161a56a0c" alt="Cruise ship interior" loading="lazy" decoding="async">
-                                </div>
-                                <button class="carousel-btn next" onclick="scrollCarousel(this, 1)">❯</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 8: projekt -->
-                    <div class="timeline-item">
-                        <div class="timeline-card">
-                            <div class="timeline-year">20XX – 20XX</div>
-                            <h3>Ullamco Laboris</h3>
-                            <p>Integer id quam morbi mi quisque nisl felis, venenatis tristique dignissim in, ultrices sit amet augue.</p>
-                        </div>
-                    </div>
-
-                    <!-- 9: projekt -->
-                    <div class="timeline-item">
-                        <div class="timeline-card">
-                            <div class="timeline-year">20XX – 20XX</div>
-                            <h3>Duis Aute Irure</h3>
-                            <p>Proin sodales libero eget ante nulla quam, aenean laoreet vestibulum nisi lectus commodo augue.</p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <button id="toggle-timeline-btn" class="btn" onclick="toggleTimeline()">Show All Projects</button>
-        </section>
-
-
-        <section id="ai" class="page-segment">
-            <div class="glass-panel text-panel">
-                <h2>Design in the Age of AI</h2>
-                <p class="lead-line">We are not afraid of AI. We work with it, hand in hand.</p>
-                <p>But let's make one thing clear: we are the designers. AI is our tool. Just as a pen translates a thought into a sketch, AI allows us to explore, visualise and communicate ideas in new and exciting ways.</p>
-                <p>Our creative process always begins with research, brainstorming, inspiration and hand sketches. Ideas come from our imagination, experience and understanding of the project. AI tools simply help us bring those ideas to life more quickly, explore possibilities and communicate our vision more effectively.</p>
-                <p>You will see AI-generated imagery throughout our website. Every visual, however, is guided by a human creative vision and supported by our design knowledge and expertise.</p>
-                <p>Technology may change the way we work, but it does not replace the imagination, sensitivity and experience behind good design.</p>
-                <p class="accent-line">AI is a tool. Creativity is human.</p>
-            </div>
-        </section>
-
-        <footer id="contact" class="final-call page-segment">
-            <div class="glass-panel">
-                <h2>Let's Create Something Unforgettable</h2>
-                <p>We believe that the best projects happen when ideas, personalities and ambitions come together. Whether you are looking to transform a space, develop a new concept or create something entirely bespoke, we would love to hear your story.</p>
-                <p class="accent-line">Get in touch. Let's make something remarkable.</p>
-
-                <form class="contact-form" action="https://formspree.io/f/meedrwze" method="POST">
-                    <div class="form-row">
-                        <input type="text" name="first_name" id="input-fn" placeholder="First Name" required="">
-                        <input type="text" name="last_name" id="input-ln" placeholder="Last Name" required="">
-                    </div>
-                    <input type="email" name="email" id="input-email" placeholder="Email Address" required="">
-                    <select name="service_interest" id="input-service" required="">
-                        <option value="" disabled="" selected="">Type of Project</option>
-                        <option value="full_package">Full Package Design</option>
-                        <option value="concept">Conceptual Design</option>
-                        <option value="consultation">Design Consultations</option>
-                        <option value="not_sure">Not Sure Yet</option>
-                    </select>
-                    <textarea name="project_details" id="input-msg" placeholder="Tell us about your project: the space, its location and your timeline" required=""></textarea>
-                    <button type="submit" class="btn">Send Inquiry</button>
-                </form>
-            </div>
-            <p class="site-credit">&copy; 2026 RD Studio</p>
-        </footer>
-    </div>
-
-    <script>
-        /* --- LOADER JAKO PRAWDZIWY EKRAN ŁADOWANIA ---
-           Zamiast stałych 2,2 s po zdarzeniu load: loader znika, gdy tło i fonty są
-           gotowe, a w tle dekoduje zdjęcia z pierwszych ekranów, żeby nie robić tego
-           w trakcie scrollowania. Minimum 1,5 s (żeby animacja logo i motta nie mignęła),
-           maksimum 5 s (wolne łącze nie blokuje strony). */
-        (function () {
-            const loader = document.getElementById('loader');
-            const root = document.documentElement;
-            const MIN_MS = 1500, MAX_MS = 5000;
-            const start = performance.now();
-            let finished = false;
-
-            function decode(img) {
-                if (!img) return Promise.resolve();
-                img.loading = 'eager';
-                return (img.decode ? img.decode() : Promise.resolve()).catch(() => {});
-            }
-
-            function finish() {
-                if (finished) return;
-                finished = true;
-                setTimeout(() => {
-                    loader.classList.add('hidden');
-                    root.classList.remove('is-loading');
-                    // Po zniknięciu usuń loader z DOM, żeby jego animacja nie działała w tle
-                    setTimeout(() => loader.remove(), 900);
-                    warmRemainingImages();
-                }, Math.max(0, MIN_MS - (performance.now() - start)));
-            }
-
-            // Pozostałe zdjęcia (oś czasu, karuzele, założyciele) – po kolei, w wolnych chwilach
-            function warmRemainingImages() {
-                const queue = Array.from(document.querySelectorAll('img[loading="lazy"]'));
-                const idle = window.requestIdleCallback || (cb => setTimeout(cb, 200));
-                (function next() {
-                    const img = queue.shift();
-                    if (img) idle(() => decode(img).then(next));
-                })();
-            }
-
-            const critical = [
-                decode(document.querySelector('.fixed-bg img')),
-                document.fonts ? document.fonts.ready : Promise.resolve(),
-                // zdjęcia z pierwszych ekranów: Philosophy + karty usług
-                ...Array.from(document.querySelectorAll('#philosophy img, #services img')).map(decode)
-            ];
-            Promise.all(critical).then(finish);
-            setTimeout(finish, MAX_MS);
-        })();
-
-        /* Wygaszanie dołu zwiniętej osi czasu (ostatnie 30% z 850px).
-           Maski są na samych kartach, nie na wrapperze, bo maska na przodku
-           wyłączałaby ich rozmycie tła. */
-        const TIMELINE_COLLAPSED = 850, TIMELINE_FADE_FROM = 0.7;
-        function updateTimelineFade() {
-            const wrapper = document.getElementById('timeline-wrapper');
-            const timeline = wrapper.querySelector('.timeline');
-            const expanded = wrapper.classList.contains('expanded');
-            const a = TIMELINE_COLLAPSED * TIMELINE_FADE_FROM, b = TIMELINE_COLLAPSED;
-            const top0 = timeline.getBoundingClientRect().top;
-            timeline.style.setProperty('--fade-a', expanded ? '100%' : a + 'px');
-            timeline.style.setProperty('--fade-b', expanded ? '100%' : b + 'px');
-            wrapper.querySelectorAll('.timeline-item').forEach(item => {
-                const card = item.querySelector('.timeline-card');
-                const y = card.getBoundingClientRect().top - top0;
-                const mask = expanded ? '' : `linear-gradient(to bottom, #000 ${a - y}px, transparent ${b - y}px)`;
-                card.style.webkitMaskImage = mask;
-                card.style.maskImage = mask;
-                const dotY = y + 30;  // kropka: top 30px
-                const o = expanded ? 1 : Math.min(1, Math.max(0, (b - dotY) / (b - a)));
-                item.style.setProperty('--dot-opacity', o);
-            });
-        }
-        updateTimelineFade();
-        if (window.ResizeObserver) {
-            new ResizeObserver(updateTimelineFade).observe(document.querySelector('#timeline-wrapper .timeline'));
-        }
-
-        function toggleTimeline() {
-            const wrapper = document.getElementById('timeline-wrapper');
-            const btn = document.getElementById('toggle-timeline-btn');
-            wrapper.classList.toggle('expanded');
-            btn.innerText = wrapper.classList.contains('expanded') ? 'Show Fewer Projects' : 'Show All Projects';
-            updateTimelineFade();
-        }
-
-        function toggleMenu() {
-            document.getElementById('nav-links').classList.toggle('active');
-        }
-
-        function scrollCarousel(button, direction) {
-            const container = button.parentElement;
-            const carousel = container.querySelector('.timeline-carousel');
-            const itemWidth = carousel.clientWidth + 10;
-            carousel.scrollBy({ left: direction * itemWidth, behavior: 'smooth' });
-        }
-
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('nav-links').classList.remove('active');
-            });
-        });
-
-        document.addEventListener("DOMContentLoaded", function() {
-            const sections = document.querySelectorAll(".page-segment, .top-logo-container");
-            const navLinks = document.querySelectorAll(".nav-links li a");
-
-            const observerOptions = {
-                root: null,
-                rootMargin: "-40% 0px -40% 0px",
-                threshold: 0
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        navLinks.forEach((link) => {
-                            link.classList.remove("active-nav");
-                            if (link.getAttribute("href") === "#" + entry.target.id) {
-                                link.classList.add("active-nav");
-                            }
-                            if (entry.target.classList.contains('top-logo-container') && link.getAttribute("href") === "#home") {
-                                link.classList.add("active-nav");
-                            }
-                        });
-                    }
-                });
-            }, observerOptions);
-
-            sections.forEach((section) => {
-                observer.observe(section);
-            });
-        });
-    </script>
+    <main class="panel">
+        <span class="logo" role="img" aria-label="RD Studio"></span>
+        <p class="motto">Marine &amp; Land-Based Design</p>
+        <hr class="gold-line">
+        <h1>Coming Soon</h1>
+        <p class="note">Our new website is on its way.</p>
+        <a class="contact" href="mailto:contact@rdstudiodesign.com">contact@rdstudiodesign.com</a>
+    </main>
 </body>
 </html>
