@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#738694">
-    <title>Lorem Ipsum | RD Studio</title>
+    <title>Dominika Słoma | RD Studio</title>
     <link rel="icon" href="../../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="../../index_files/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="../../index_files/icon-192.png">
@@ -110,7 +110,6 @@
             display: inline-flex;
             transition: opacity 0.3s ease, transform 0.3s ease;
         }
-        .logo-link:hover { opacity: 0.8; transform: translateY(-2px); }
         .logo-wrapper {
             height: 110px;
             overflow: hidden;
@@ -343,6 +342,9 @@
             cursor: pointer;
         }
 
+        /* długi adres e-mail: jedna linia od 375px, na węższych łamie się przed "@" (<wbr>) */
+        @media (max-width: 420px) { .value-long { font-size: 13px; letter-spacing: -0.1px; } }
+
         @media (max-width: 480px) {
             .card { padding: 32px 22px 26px; }
             .motto { letter-spacing: 2.5px; text-wrap: balance; }
@@ -356,41 +358,34 @@
     </div>
 
     <main class="card">
-        <a href="https://rdstudiodesign.com/" class="logo-link" aria-label="RD Studio – home page">
+        <span class="logo-link">
             <span class="logo-wrapper">
                 <span class="logo-img" role="img" aria-label="RD Studio Logo"></span>
             </span>
-        </a>
+        </span>
 
         <!-- DANE DO EDYCJI – zmień też w contact.vcf -->
-        <h1 class="name">Lorem Ipsum</h1>
+        <h1 class="name">Dominika Słoma</h1>
         <p class="role">Co-Founder &amp; Lead Designer</p>
         <hr class="gold-line">
 
         <ul class="contacts">
             <li>
-                <a href="tel:+00000000000">
+                <a href="tel:+48668840966">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <span class="contact-text"><span class="label">Phone</span><span class="value">+00 000 000 000</span></span>
+                    <span class="contact-text"><span class="label">Phone</span><span class="value">+48 668 840 966</span></span>
                 </a>
             </li>
             <li>
-                <a href="mailto:contact@rdstudiodesign.com">
+                <a href="mailto:dominika.sloma@rdstudiodesign.com">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
-                    <span class="contact-text"><span class="label">Email</span><span class="value">contact@rdstudiodesign.com</span></span>
-                </a>
-            </li>
-            <li>
-                <a href="https://rdstudiodesign.com">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg>
-                    <span class="contact-text"><span class="label">Website</span><span class="value">rdstudiodesign.com</span></span>
+                    <span class="contact-text"><span class="label">Email</span><span class="value value-long">dominika.sloma<wbr>@rdstudiodesign.com</span></span>
                 </a>
             </li>
         </ul>
         <!-- /DANE DO EDYCJI -->
 
         <a href="contact.vcf" class="btn btn-metal" id="saveContact">Save Contact</a>
-        <a href="https://rdstudiodesign.com" class="btn btn-glass">Visit Website</a>
 
         <div class="text-actions">
             <button type="button" class="share-btn" id="qrBtn">Show QR Code</button>
@@ -410,26 +405,26 @@
             if (!/Android/i.test(navigator.userAgent)) return;
             var e = encodeURIComponent;
             var contact = {
-                name: 'Lorem Ipsum',
-                phone: '+00000000000',
-                email: 'contact@rdstudiodesign.com',
+                name: 'Dominika Słoma',
+                phone: '+48668840966',
+                email: 'dominika.sloma@rdstudiodesign.com',
                 company: 'RD Studio',
                 job_title: 'Co-Founder & Lead Designer',
-                notes: 'Marine & Land-Based Design – https://rdstudiodesign.com'
+                notes: 'Marine & Land-Based Design'
             };
             var extras = Object.keys(contact).map(function (k) {
                 return 'S.' + k + '=' + e(contact[k]);
             });
             extras.push('i.phone_type=2');  /* komórkowy */
             extras.push('i.email_type=2');  /* służbowy */
-            extras.push('S.browser_fallback_url=' + e('https://rdstudiodesign.com/card/a/contact.vcf'));
+            extras.push('S.browser_fallback_url=' + e('https://rdstudiodesign.com/card/dominikasloma/contact.vcf'));
             document.getElementById('saveContact').href =
                 'intent:#Intent;action=android.intent.action.INSERT;' +
                 'type=vnd.android.cursor.dir/raw_contact;' + extras.join(';') + ';end';
         })();
 
         (function () {
-            var CARD_URL = 'https://rdstudiodesign.com/card/a/';
+            var CARD_URL = 'https://rdstudiodesign.com/card/dominikasloma/';
             var btn = document.getElementById('shareBtn');
             var label = btn.textContent;
             var timer;
@@ -464,8 +459,8 @@
             btn.addEventListener('click', function () {
                 if (navigator.share) {
                     navigator.share({
-                        title: 'Lorem Ipsum | RD Studio',
-                        text: 'Lorem Ipsum, Co-Founder & Lead Designer, RD Studio',
+                        title: 'Dominika Słoma | RD Studio',
+                        text: 'Dominika Słoma, Co-Founder & Lead Designer, RD Studio',
                         url: CARD_URL
                     }).catch(function (err) {
                         if (err && err.name !== 'AbortError') copyLink();
